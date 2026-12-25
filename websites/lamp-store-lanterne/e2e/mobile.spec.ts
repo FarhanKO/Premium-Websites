@@ -41,7 +41,7 @@ test("room pages wait for a tap before the lights come on", async ({ page }) => 
   const photo = page.locator("#hero img").first();
   await page.waitForTimeout(1_500);
   expect(await photo.evaluate((el) => (el as HTMLImageElement).style.filter)).toContain("brightness(0.6)");
-  await page.getByRole("button", { name: "Switch on the kitchen lights" }).click();
+  await page.getByRole("button", { name: "Tap to switch on the lights: Kitchen" }).click();
   await expect.poll(() => photo.evaluate((el) => (el as HTMLImageElement).style.filter)).toContain("brightness(1.05)");
 });
 

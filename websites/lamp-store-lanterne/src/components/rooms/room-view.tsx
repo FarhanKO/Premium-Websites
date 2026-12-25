@@ -212,7 +212,7 @@ function RoomPhoto({ vibe, lit, name, onTapToLight }: { vibe: RoomVibe; lit: boo
             <motion.button
               type="button"
               onClick={onTapToLight}
-              aria-label={`Switch on the ${name.toLowerCase()} lights`}
+              aria-label={`Tap to switch on the lights: ${name}`}
               className="absolute inset-0 z-20 grid cursor-pointer place-items-center"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

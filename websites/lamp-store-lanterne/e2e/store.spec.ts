@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 
-import { expect, skipIntro, test } from "./fixtures";
+import { expect, setCores, skipIntro, test } from "./fixtures";
 
 test.describe("landing intro", () => {
   test("plays on the first visit, hands over, and is skipped on reload", async ({ page }) => {
@@ -19,7 +19,7 @@ test.describe("landing intro", () => {
     });
     const log = () => page.evaluate(() => (window as unknown as { introLog: { modes: string[]; covered: boolean } }).introLog);
     await page.goto("./");
-    await expect.poll(log, { timeout: 20_000 }).toEqual({ modes: ["play", "done"], covered: true });
+    await expect.poll(log, { timeout: 60_000 }).toEqual({ modes: ["play", "done"], covered: true });
     await expect(page.locator("#intro")).toHaveCount(0, { timeout: 20_000 });
     await expect(page.getByRole("heading", { level: 1, name: "Light, made to linger." })).toBeVisible();
 
@@ -207,4 +207,17 @@ test("on desktop, room cards light on hover and open with a click", async ({ pag
   await expect(page.getByRole("button", { name: /Light the/ })).toHaveCount(0);
   await page.getByRole("link", { name: "Dining: Dinner party" }).click();
   await expect(page).toHaveURL(/\/rooms\/dining\/$/);
+});
+
+test("on a low-end computer, a room waits for a tap and its button is readable", async ({ page }) => {
+  await skipIntro(page);
+  await setCores(page, 2);
+  await page.goto("rooms/kitchen/");
+  const tap = page.getByRole("button", { name: "Tap to switch on the lights: Kitchen" });
+  await expect(tap).toBeVisible();
+  await page.waitForTimeout(1_000);
+  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
+  await tap.click();
+  await expect.poll(() => page.locator("#hero img").first().evaluate((el) => (el as HTMLImageElement).style.filter)).toContain("brightness(1.05)");
 });

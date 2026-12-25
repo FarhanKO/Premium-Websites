@@ -8,10 +8,12 @@ const channel = process.env.PW_CHANNEL;
 export default defineConfig({
   testDir: "e2e",
   globalSetup: "./e2e/setup.ts",
-  timeout: 90_000,
+  timeout: process.env.CI ? 180_000 : 90_000,
+  expect: { timeout: process.env.CI ? 15_000 : 5_000 },
   fullyParallel: true,
   // Each worker renders WebGL in software, so keep the pool small to avoid timeouts.
-  workers: process.env.CI ? 2 : 3,
+  // GitHub's two-core machines can only keep up with one 3D page at a time.
+  workers: process.env.CI ? 1 : 3,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["github"], ["list"]] : "list",
