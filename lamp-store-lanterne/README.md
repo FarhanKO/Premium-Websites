@@ -2,6 +2,8 @@
 
 A complete online store for a fictional lighting brand. It has a 3D product configurator, a filterable catalogue, product pages, a persistent cart, a three-step checkout, order tracking and an admin area for the owner. It is built as a portfolio piece to show what a modern, animated storefront looks like end to end.
 
+**Live website:** [lanterne-lamps.vercel.app](https://lanterne-lamps.vercel.app) (payments are in test mode)
+
 ![Lanterne homepage hero with the 3D pendant configurator](docs/hero.jpg)
 
 ## What's inside

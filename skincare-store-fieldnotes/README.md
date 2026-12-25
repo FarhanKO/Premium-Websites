@@ -2,6 +2,8 @@
 
 A complete online store for a fictional plant-based skincare brand. Customers can browse, build a three-step ritual, pay in test mode and follow their orders. The owner runs it all from a private admin area.
 
+**Live website:** [fieldnotes-skincare.vercel.app](https://fieldnotes-skincare.vercel.app) (payments are in test mode)
+
 ![Fieldnotes homepage with an amber dropper bottle in soft light](docs/hero.jpg)
 
 ## What's inside

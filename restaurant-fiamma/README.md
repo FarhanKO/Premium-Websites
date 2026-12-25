@@ -2,6 +2,8 @@
 
 A complete website for a fictional wood-fired Italian restaurant and wine bar. Guests can read the menu, book a table, order food for pickup or delivery and follow it live, buy tickets for classes and suppers, send gift cards, and manage it all in one place. The owner runs it from an admin area. It is a portfolio piece that shows what a modern, animated, light-themed restaurant site looks like end to end.
 
+**Live website:** [fiamma-kitchen.vercel.app](https://fiamma-kitchen.vercel.app) (payments are in test mode)
+
 ![Fiamma homepage: red poster type on a linen tablecloth, with a plated pizza and a booking bar](docs/hero.jpg)
 
 ## What's inside

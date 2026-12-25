@@ -2,6 +2,8 @@
 
 A complete website for a fictional Belle Époque palace hotel on the French Riviera. Guests arrive on film — scrolling walks them from the gardens, through the doors and across the lobby to reception — browse rooms and suites, check live availability and reserve with a choice of rates, add transfers and extras, then manage the stay afterwards. They can also book a table, reserve a spa treatment and ask the concierge to arrange experiences. The owner runs it from an admin area. It is a portfolio piece that shows what an elegant, light-themed luxury hospitality site looks like end to end.
 
+**Live website:** [solenne-hotel.vercel.app](https://solenne-hotel.vercel.app) (payments are in test mode)
+
 ![Maison Solenne homepage: a white Belle Époque palace hotel above the sea with a Bodoni headline and a booking bar](docs/hero.jpg)
 
 ## What's inside
