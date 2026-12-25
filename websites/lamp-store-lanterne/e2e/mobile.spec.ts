@@ -10,6 +10,27 @@ test("no horizontal scrolling on key pages", async ({ page }) => {
   }
 });
 
+test("every checkout step fits a narrow phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.addInitScript(() => localStorage.setItem("lanterne-cart", JSON.stringify({ state: { lines: [{ slug: "dusk-dome-pendant", finishId: "black", qty: 1 }], promo: null }, version: 0 })));
+  const fits = async (step: string) => {
+    // The step slides in from the side, so wait for it to settle.
+    await page.waitForTimeout(700);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), step).toBe(320);
+  };
+  await page.goto("checkout/");
+  await expect(page.getByText("Shipping address")).toBeVisible();
+  await fits("information");
+  for (const [name, value] of [["email", "a.rather.long.address@example-company.com"], ["firstName", "Ada"], ["lastName", "Lovelace"], ["address1", "12 Garden Street, Building 4"], ["city", "Hudson"], ["postal", "12534"]])
+    await page.locator(`[name="${name}"]`).fill(value);
+  await page.getByRole("button", { name: /Continue to delivery/ }).click();
+  await expect(page.getByText("Delivery method")).toBeVisible();
+  await fits("delivery");
+  await page.getByRole("button", { name: /Continue to payment/ }).click();
+  await expect(page.getByRole("button", { name: /^Pay / })).toBeVisible();
+  await fits("payment");
+});
+
 test("menu keeps focus inside and lists Rooms", async ({ page }) => {
   await page.goto("shop/");
   await page.getByRole("button", { name: "Open menu" }).click();

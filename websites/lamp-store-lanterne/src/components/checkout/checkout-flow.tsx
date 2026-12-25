@@ -144,25 +144,25 @@ export function CheckoutFlow({ methods, bdtRate, countries }: { methods: Payment
   return (
     <div className="mx-auto max-w-[1400px] px-4 pb-24 pt-10 sm:px-8 sm:pt-14">
       <div className="grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <h1 className="font-display text-5xl tracking-[-0.03em] sm:text-6xl">Checkout</h1>
 
-          <ol className="mt-8 flex items-center gap-2 text-sm" aria-label="Checkout progress">
+          <ol className="mt-8 flex items-center gap-0.5 text-[13px] sm:gap-2 sm:text-sm" aria-label="Checkout progress">
             {steps.map((s, i) => (
-              <li key={s} className="flex items-center gap-2">
+              <li key={s} className="flex items-center sm:gap-2">
                 <button
                   type="button"
                   disabled={i > step}
                   onClick={() => setStep(i)}
                   aria-current={i === step ? "step" : undefined}
-                  className={cn("inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors", i === step ? "bg-ink text-paper" : i < step ? "text-ink hover:bg-ink/5" : "text-ink-3")}
+                  className={cn("inline-flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2 sm:gap-2 sm:pr-3 transition-colors", i === step ? "bg-ink text-paper" : i < step ? "text-ink hover:bg-ink/5" : "text-ink-3")}
                 >
                   <span className={cn("grid size-6 place-items-center rounded-full text-xs", i === step ? "bg-paper text-ink" : i < step ? "bg-moss text-paper" : "bg-ink/10")}>
                     {i < step ? <Check size={13} /> : i + 1}
                   </span>
                   {s}
                 </button>
-                {i < steps.length - 1 && <span className="h-px w-5 bg-ink/20 sm:w-10" />}
+                {i < steps.length - 1 && <span className="hidden h-px w-10 bg-ink/20 sm:block" />}
               </li>
             ))}
           </ol>
@@ -189,7 +189,7 @@ export function CheckoutFlow({ methods, bdtRate, countries }: { methods: Payment
               <motion.div key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
                 {step === 0 && (
                   <div className="space-y-10">
-                    <fieldset>
+                    <fieldset className="min-w-0">
                       <legend className="mb-4 font-display text-2xl tracking-tight">Contact</legend>
                       <Field label="Email" name="email" type="email" autoComplete="email" value={f.email} onChange={(v) => set("email", v)} error={errors.email} />
                       <label className="mt-3 flex items-center gap-2.5 text-sm text-ink-2">
@@ -197,7 +197,7 @@ export function CheckoutFlow({ methods, bdtRate, countries }: { methods: Payment
                         Email me about new drops and offers
                       </label>
                     </fieldset>
-                    <fieldset>
+                    <fieldset className="min-w-0">
                       <legend className="mb-4 font-display text-2xl tracking-tight">Shipping address</legend>
                       <div className="grid gap-4 sm:grid-cols-2">
                         <SelectField label="Country" name="country" value={f.country} onChange={(v) => set("country", v)} options={countries} className="sm:col-span-2" />
@@ -217,7 +217,7 @@ export function CheckoutFlow({ methods, bdtRate, countries }: { methods: Payment
                 )}
 
                 {step === 1 && (
-                  <fieldset>
+                  <fieldset className="min-w-0">
                     <legend className="mb-4 font-display text-2xl tracking-tight">Delivery method</legend>
                     <Recap f={f} onEdit={() => setStep(0)} />
                     <div className="mt-6 space-y-3" role="radiogroup">
@@ -242,7 +242,7 @@ export function CheckoutFlow({ methods, bdtRate, countries }: { methods: Payment
                 )}
 
                 {step === 2 && (
-                  <fieldset>
+                  <fieldset className="min-w-0">
                     <legend className="mb-4 font-display text-2xl tracking-tight">Payment</legend>
                     <Recap f={f} method={method} onEdit={() => setStep(0)} />
                     <p className="mb-5 mt-6 text-sm text-ink-2">Test mode: every method uses a sandbox, so no real money is taken. You&apos;ll go to the payment page next and come back here.</p>
@@ -300,12 +300,12 @@ function Recap({ f, method, onEdit }: { f: Form; method?: ShippingMethod; onEdit
     <div className="divide-y divide-ink/10 rounded-2xl border border-ink/15 px-5 text-sm">
       <div className="flex gap-4 py-3">
         <span className="w-20 shrink-0 text-ink-3">Contact</span>
-        <span className="min-w-0 flex-1 truncate">{f.email}</span>
+        <span className="min-w-0 flex-1 break-words">{f.email}</span>
         <button type="button" onClick={onEdit} className="underline underline-offset-2">Change</button>
       </div>
       <div className="flex gap-4 py-3">
         <span className="w-20 shrink-0 text-ink-3">Ship to</span>
-        <span className="min-w-0 flex-1 truncate">
+        <span className="min-w-0 flex-1 break-words">
           {f.address1}, {f.city} {f.postal}, {f.country}
         </span>
         <button type="button" onClick={onEdit} className="underline underline-offset-2">Change</button>
