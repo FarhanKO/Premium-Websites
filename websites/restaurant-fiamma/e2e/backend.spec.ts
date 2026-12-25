@@ -124,9 +124,10 @@ test("book a table on the site, then cancel it", async ({ page }) => {
 test("order online: a declined payment can be tried again, and the kitchen's steps show up", async ({ page }) => {
   await skipIntro(page);
   await page.goto("order/");
+  // The kitchen's hours fill in once the page's scripts run, and only then do its buttons work.
+  await expect(page.locator("main").getByText("Checking…")).toHaveCount(0, { timeout: 30_000 });
   await page.getByRole("button", { name: /Add Margherita/ }).first().click();
-  const sheet = page.getByRole("dialog");
-  if (await sheet.getByRole("button", { name: /^Add/ }).count()) await sheet.getByRole("button", { name: /^Add/ }).last().click();
+  await expect(page.getByRole("button", { name: "Open your order, 1 items" })).toBeVisible();
   await page.goto("checkout/");
   await page.locator("#c-name").fill("Rosa Parks");
   await page.locator("#c-email").fill("rosa@example.com");
