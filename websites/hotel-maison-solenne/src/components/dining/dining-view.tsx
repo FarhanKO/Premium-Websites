@@ -53,7 +53,10 @@ export function DiningView() {
                     </div>
                   </dl>
                   <a href="#reserve" onClick={() => setVenueId(v.id)} className={buttonClasses({ variant: "outline", className: "mt-8" })}>
-                    Reserve at {v.name} <Arrow />
+                    <span>
+                      Reserve<span className="max-[419px]:sr-only"> at {v.name}</span>
+                    </span>{" "}
+                    <Arrow />
                   </a>
                 </div>
               </article>

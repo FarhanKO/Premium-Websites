@@ -81,7 +81,7 @@ function TimelineRow({ item, index }: { item: HistoryEntry; index: number }) {
   const x = useTransform(scrollYProgress, [0, 1], [still ? 0 : index % 2 ? 30 : -30, 0]);
   return (
     <motion.li ref={ref} style={{ opacity }} className="grid gap-6 border-b border-line py-10 md:grid-cols-[220px_1fr_1.2fr] md:gap-12">
-      <motion.span style={{ x }} className="font-display text-[clamp(3rem,6vw,5.5rem)] leading-none tabular">
+      <motion.span style={{ x }} className="justify-self-start font-display text-[clamp(3rem,6vw,5.5rem)] leading-none tabular">
         {item.year}
       </motion.span>
       <p className="font-display text-[clamp(1.4rem,2.2vw,2rem)] leading-tight">{item.title}</p>

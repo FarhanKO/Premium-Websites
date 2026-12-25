@@ -137,9 +137,7 @@ function Stay({ r, onChange, methods, bdtRate }: { r: StayView; onChange: (r: An
           <Fact label="Guests" value={`${pluralize(d.adults, "adult")}${d.children ? `, ${pluralize(d.children, "child", "children")}` : ""}`} />
           <Fact label="Lead guest" value={`${d.title ? `${d.title} ` : ""}${r.name} · ${r.email}`} />
           <Fact label="Payment" value={paidLine(r) ?? (d.pay === "hotel" ? "At the hotel" : "Not paid")} />
-          <div className="sm:col-span-2">
-            <Fact label="Cancellation" value={d.policy} />
-          </div>
+          <Fact label="Cancellation" value={d.policy} className="sm:col-span-2" />
         </dl>
 
         {r.canPay && <PayPanel record={r} methods={methods} bdtRate={bdtRate} />}
@@ -266,9 +264,9 @@ function Line({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Fact({ label, value }: { label: string; value: string }) {
+function Fact({ label, value, className }: { label: string; value: string; className?: string }) {
   return (
-    <div>
+    <div className={className}>
       <dt className="eyebrow text-[9.5px] text-ink-3">{label}</dt>
       <dd className="mt-1.5 break-words">{value}</dd>
     </div>

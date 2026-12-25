@@ -75,7 +75,7 @@ export function Header() {
                   )}
                 />
               </span>
-              <span className="eyebrow">{menuOpen ? "Close" : "Menu"}</span>
+              <span className="eyebrow max-[359px]:sr-only">{menuOpen ? "Close" : "Menu"}</span>
             </button>
             <nav aria-label="Primary" className="hidden items-center gap-7 xl:flex">
               {[
