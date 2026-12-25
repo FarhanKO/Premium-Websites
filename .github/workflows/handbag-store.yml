@@ -1,0 +1,25 @@
+name: Handbag store
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - handbag-store-mirelune/**
+      - .github/workflows/handbag-store.yml
+      - .github/workflows/check-website.yml
+  pull_request:
+    paths:
+      - handbag-store-mirelune/**
+      - .github/workflows/handbag-store.yml
+      - .github/workflows/check-website.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  website:
+    uses: ./.github/workflows/check-website.yml
+    with:
+      folder: handbag-store-mirelune
+      test: test:e2e

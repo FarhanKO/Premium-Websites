@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fdfaf7;
+  --color-paper-2: #f6f0e9;
+  --color-paper-3: #ecdfd4;
+  --color-ink: #2c2521;
+  --color-ink-2: #574840;
+  --color-ink-3: #6f5c51;
+  --color-wine: #5d090b;
+  --color-wine-2: #37171e;
+  --color-wine-3: #43060a;
+  --color-navy: #1e212f;
+  --color-rose: #c78f83;
+  --color-clay: #c1886a;
+  --color-clay-2: #e0c5b3;
+  --color-clay-3: #f0e1d6;
+  --color-bark: #8a4f35;
+  --color-sage: #e0c5b3;
+  --color-moss: #7a3b2e;
+  --color-danger: #a3201f;
+
+  /* Lato has two weights here, so "medium" means bold. */
+  --font-weight-medium: 700;
+  --font-weight-semibold: 700;
+
+  --text-h1: clamp(2.1rem, 4.4vw, 3.6rem);
+  --text-h1--line-height: 1.15;
+  --text-h2: clamp(1.6rem, 2.8vw, 2.4rem);
+  --text-h2--line-height: 1.2;
+
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.5rem;
+  --radius-3xl: 0.5rem;
+
+  /* tokens the Unlumen UI components expect */
+  --color-surface: #ffffff;
+  --color-foreground: #2c2521;
+  --color-muted-foreground: #6f5c51;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Entrance animations run in CSS so above-the-fold text paints before JS loads. */
+  --animate-fade-up: fade-up 0.85s var(--ease-out-expo) both;
+  --animate-fade-in: fade-in 1s ease-out both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translate3d(0, 14px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* The opening title: letters start apart and settle into place. */
+  --animate-settle: settle 1.6s var(--ease-out-expo) both;
+  @keyframes settle {
+    from { opacity: 0; letter-spacing: 0.32em; }
+    to { opacity: 1; letter-spacing: 0.02em; }
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-cinzel), ui-serif, Georgia, serif;
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+}
+
+/* Base styles live in a layer so Tailwind utilities (e.g. outline-none) can override them. */
+@layer base {
+/* Columns may get narrower than their longest word, so nothing pushes a page wider than a phone. */
+.grid > *,
+fieldset {
+  min-width: 0;
+}
+
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --muted: #e2d3c7;
+  --accent: var(--color-clay);
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-paper);
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-sage);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+}
+
+/* Keep fields focused by form validation clear of the sticky header. */
+input,
+textarea,
+select,
+button {
+  scroll-margin-top: 7rem;
+}
+}
+
+/* The logo is one file used as a mask, so it takes the colour of the text around it. */
+.logo,
+.logo-m {
+  display: inline-block;
+  background: currentColor;
+  mask: url("/logo.png") center / contain no-repeat;
+  aspect-ratio: 420 / 384;
+}
+.logo-m {
+  mask-image: url("/logo-m.png");
+  aspect-ratio: 360 / 262;
+}
+
+/*
+ * The opening. It lies over the page for three seconds, once per visit, and
+ * never blocks it: the page underneath is already there and can be used.
+ * data-intro is set in the root layout, so without scripts it never shows.
+ */
+.intro {
+  display: none;
+}
+html[data-intro] .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: var(--color-clay);
+  background: var(--color-wine);
+  animation: intro-out 0.6s 3s ease-in both;
+}
+.intro > * {
+  grid-area: 1 / 1;
+}
+.intro-mark {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  animation: intro-leave 0.35s 1.55s ease-in both;
+}
+.intro-mark::before,
+.intro-mark::after {
+  content: "";
+  height: 1px;
+  background: currentColor;
+  animation: intro-line 0.9s 0.15s var(--ease-out-expo) both;
+}
+.intro-mark::before {
+  transform-origin: left;
+}
+.intro-mark::after {
+  transform-origin: right;
+}
+.intro-mark .logo {
+  animation: intro-in 0.7s 0.5s ease-out both;
+}
+.intro-words {
+  padding: 0 1.5rem;
+  text-align: center;
+}
+.intro-words span {
+  display: inline-block;
+  animation: intro-up 0.5s calc(1.9s + var(--i) * 0.1s) var(--ease-out-expo) both;
+}
+@keyframes intro-line {
+  from { transform: scaleX(0); }
+}
+@keyframes intro-in {
+  from { opacity: 0; }
+}
+@keyframes intro-up {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@keyframes intro-leave {
+  to { opacity: 0; }
+}
+@keyframes intro-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* A sideways list that starts in line with the text above it and runs off the edge. */
+.rail {
+  --gutter: max(1.25rem, calc((100% - 1400px) / 2 + 2.5rem));
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+}
+@media (min-width: 640px) {
+  .rail { --gutter: max(2.5rem, calc((100% - 1400px) / 2 + 2.5rem)); }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
