@@ -25,6 +25,6 @@ Keys and passwords come from environment variables. `.env.local` and `data/` are
 ## Known limits
 
 - Rate limits use the `X-Forwarded-For` header. The host must overwrite it, or a visitor could get around them.
-- Only the lamp store sets a Content Security Policy, and it still allows inline scripts.
+- Only the two stores set a Content Security Policy, and it still allows inline scripts.
 - Nagad's sandbox address uses plain HTTP. It is for test payments only.
 - The code hasn't had an independent security review. Get one before taking real payments.

@@ -1,6 +1,6 @@
 # Premium Websites
 
-Complete websites for three kinds of business: a hotel, a restaurant and an online store. Each one has its own design, and each one works from end to end. Visitors can book, order and pay in test mode, and the owner runs everything from a private admin area.
+Four complete websites: a hotel, a restaurant and two online stores. Each one has its own design, and each one works from end to end. Visitors can book, order and pay in test mode, and the owner runs everything from a private admin area.
 
 The businesses are fictional. The bookings, stock, payments flow and admin are real, working software.
 
@@ -11,10 +11,11 @@ The businesses are fictional. The bookings, stock, payments flow and admin are r
 | [![Maison Solenne homepage](websites/hotel-maison-solenne/docs/hero.jpg)](websites/hotel-maison-solenne) | **[Hotel: Maison Solenne](websites/hotel-maison-solenne)**<br>A five-star palace hotel on the French Riviera. Room booking with live availability and three rates, table and spa reservations, and a scroll-driven arrival on film. |
 | [![Fiamma homepage](websites/restaurant-fiamma/docs/hero.jpg)](websites/restaurant-fiamma) | **[Restaurant: Fiamma](websites/restaurant-fiamma)**<br>A wood-fired Italian restaurant. Table booking, online ordering for pickup and delivery, ticketed events, gift cards and live order tracking. |
 | [![Lanterne homepage](websites/lamp-store-lanterne/docs/hero.jpg)](websites/lamp-store-lanterne) | **[Online store: Lanterne](websites/lamp-store-lanterne)**<br>A lighting brand. 3D lamps you can configure, shop by room, search and filters, cart, checkout, discount codes and real stock counts. |
+| [![Fieldnotes homepage](websites/skincare-store-fieldnotes/docs/hero.jpg)](websites/skincare-store-fieldnotes) | **[Online store: Fieldnotes](websites/skincare-store-fieldnotes)**<br>A botanical skincare brand. A three-step ritual builder, scents, full ingredient lists, search and filters, cart, checkout and verified reviews. |
 
 ## What every website includes
 
-- **Bookings and orders** that are priced and checked on the server, so the last room, table or lamp can't be sold twice
+- **Bookings and orders** that are priced and checked on the server, so the last room, table or product can't be sold twice
 - **Payments in sandbox mode:** card, PayPal, SSLCommerz, bKash and Nagad
 - **An admin area** for bookings, prices, content, reviews, messages, business details and policies
 - **Email confirmations** to the customer and the business

@@ -7,6 +7,7 @@ Every website has browser tests that run against the production build with a sep
 | Hotel | 40 | `npm test` |
 | Restaurant | 31 | `npm test` |
 | Lamp store | 36 | `npm run test:e2e` |
+| Skincare store | 39 | `npm run test:e2e` |
 
 ## What they cover
 
