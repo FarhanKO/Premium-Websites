@@ -119,10 +119,10 @@ export function DayClock() {
   return (
     <section ref={ref} className="relative" style={{ height: `${moments.length * 85 + 40}vh` }} aria-label={`A day at ${site.name}`}>
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
-        <motion.div aria-hidden className="absolute inset-0" animate={{ backgroundColor: m.tint }} transition={{ duration: 0.8 }} />
+        <motion.div aria-hidden className="absolute inset-0" initial={false} animate={{ backgroundColor: m.tint }} transition={{ duration: 0.8 }} />
         <div className="relative mx-auto grid w-full max-w-[1440px] items-center gap-8 px-5 pt-16 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:pt-0">
           <div className="flex flex-col items-center gap-5">
-            <Eyebrow className="lg:hidden">A day at {site.name}</Eyebrow>
+            <Eyebrow className="text-ink-2 lg:hidden">A day at {site.name}</Eyebrow>
             <div className="relative aspect-square w-[min(56vw,300px)] lg:w-[min(36vw,460px)]">
               <Clock hour={hour} minute={minute} />
             </div>
@@ -135,7 +135,7 @@ export function DayClock() {
           </div>
 
           <div className="relative min-h-[420px] lg:min-h-[520px]">
-            <Eyebrow className="mb-6 hidden lg:flex">A day at {site.name}</Eyebrow>
+            <Eyebrow className="mb-6 hidden text-ink-2 lg:flex">A day at {site.name}</Eyebrow>
             <AnimatePresence mode="wait">
               <motion.div
                 key={m.italian}
