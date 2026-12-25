@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #fbfaf7;
+  --color-paper-2: #f2efe6;
+  --color-paper-3: #e6e8df;
+  --color-ink: #202b24;
+  --color-ink-2: #48534b;
+  --color-ink-3: #5d685f;
+  --color-forest: #293a30;
+  --color-forest-2: #223128;
+  --color-forest-3: #1b2720;
+  --color-clay: #b87d5c;
+  --color-clay-2: #dcc3a6;
+  --color-clay-3: #ecdfce;
+  --color-bark: #857258;
+  --color-sage: #dce2d4;
+  --color-moss: #56654f;
+  --color-danger: #a13d2b;
+
+  /* Square corners everywhere; circles use rounded-full on purpose. */
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+
+  /* tokens the Unlumen UI components expect */
+  --color-surface: #ffffff;
+  --color-foreground: #202b24;
+  --color-muted-foreground: #5d685f;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-marquee-y: marquee-y var(--marquee-duration, 40s) linear infinite;
+  --animate-turn: turn 24s linear infinite;
+  --animate-unveil: unveil 1.35s 0.12s cubic-bezier(0.75, 0, 0.2, 1) both;
+  --animate-stamp: stamp 1.3s 0.85s var(--ease-out-expo) both, turn 46s 2.15s linear infinite;
+  --animate-breathe: breathe 6s ease-in-out infinite;
+  /* Entrance animations run in CSS so above-the-fold text paints before JS loads. */
+  --animate-fade-up: fade-up 0.85s var(--ease-out-expo) both;
+  --animate-fade-in: fade-in 1s ease-out both;
+  --animate-scale-in: scale-in 1.2s var(--ease-out-expo) both;
+  --animate-split-rise: split-rise 1.05s var(--ease-out-expo) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translate3d(0, 14px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes split-rise {
+    from { transform: translate3d(0, 110%, 0) rotate(4deg); }
+    to { transform: none; }
+  }
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes marquee-y {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, -50%, 0); }
+  }
+  @keyframes turn {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes unveil {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+  }
+  @keyframes stamp {
+    from { opacity: 0; transform: translateY(12px) scale(0.7) rotate(-34deg); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes breathe {
+    0%, 100% { transform: none; }
+    50% { transform: translateY(-5px) scale(1.04); }
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-bodoni), ui-serif, Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+}
+
+/* Base styles live in a layer so Tailwind utilities (e.g. outline-none) can override them. */
+@layer base {
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --muted: #d3d8cb;
+  --accent: var(--color-clay);
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-paper);
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-sage);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+}
+
+/* Keep fields focused by form validation clear of the sticky header. */
+input,
+textarea,
+select,
+button {
+  scroll-margin-top: 7rem;
+}
+}
+
+/* The accent words in headings: *like this* in SplitHeading. */
+.font-display em {
+  color: var(--color-bark);
+}
+.bg-forest .font-display em {
+  color: var(--color-clay-2);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
