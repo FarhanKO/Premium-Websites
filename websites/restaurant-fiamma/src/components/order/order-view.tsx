@@ -161,11 +161,11 @@ function DishCard({ dish }: { dish: Dish }) {
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-[22px] border border-line bg-card transition-[box-shadow,transform] duration-500 hover:-translate-y-1 hover:shadow-[0_30px_50px_-30px_rgba(60,40,20,0.5)]">
-      <button type="button" onClick={() => openDish(dish.id)} className="relative aspect-[4/3] overflow-hidden bg-paper-2 text-left" aria-label={`${dish.name} details`}>
+      <button type="button" onClick={() => openDish(dish.id)} className="relative aspect-[4/3] overflow-hidden bg-paper-2 text-left" aria-label={`${dish.name} details${hydrated && inBag > 0 ? `, ${inBag} in order` : ""}`}>
         {dish.image ? (
           <Image src={dish.image} alt="" fill sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 90vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
         ) : (
-          <span className="linen absolute inset-0 grid place-items-center">
+          <span aria-hidden className="linen absolute inset-0 grid place-items-center">
             <span className="font-serif text-4xl italic text-tomato/70">{dish.italian ?? dish.name}</span>
           </span>
         )}

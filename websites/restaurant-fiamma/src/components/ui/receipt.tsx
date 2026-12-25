@@ -55,7 +55,7 @@ export function Receipt({ code, heading, children, className }: { code: string; 
       {/* printer body */}
       <div className="relative z-10 rounded-[22px] bg-[#e9e0cf] p-3 shadow-[0_24px_40px_-24px_rgba(60,40,20,0.6),inset_0_2px_0_rgba(255,255,255,0.6)]">
         <div className="flex items-center justify-between px-2 pb-2">
-          <div className="flex items-center gap-1.5 text-tomato">
+          <div className="flex items-center gap-1.5 text-tomato-deep">
             <FlameMark className="h-4 w-3 [--color-paper:#e9e0cf]" />
             <span className="font-condensed text-sm font-extrabold uppercase tracking-wide">{site.name}</span>
           </div>
