@@ -1,0 +1,24 @@
+name: Hotel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - websites/hotel-maison-solenne/**
+      - .github/workflows/hotel.yml
+      - .github/workflows/check-website.yml
+  pull_request:
+    paths:
+      - websites/hotel-maison-solenne/**
+      - .github/workflows/hotel.yml
+      - .github/workflows/check-website.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  website:
+    uses: ./.github/workflows/check-website.yml
+    with:
+      folder: hotel-maison-solenne

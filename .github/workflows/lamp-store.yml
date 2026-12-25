@@ -1,0 +1,25 @@
+name: Lamp store
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - websites/lamp-store-lanterne/**
+      - .github/workflows/lamp-store.yml
+      - .github/workflows/check-website.yml
+  pull_request:
+    paths:
+      - websites/lamp-store-lanterne/**
+      - .github/workflows/lamp-store.yml
+      - .github/workflows/check-website.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  website:
+    uses: ./.github/workflows/check-website.yml
+    with:
+      folder: lamp-store-lanterne
+      test: test:e2e

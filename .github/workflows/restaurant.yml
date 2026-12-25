@@ -1,0 +1,24 @@
+name: Restaurant
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - websites/restaurant-fiamma/**
+      - .github/workflows/restaurant.yml
+      - .github/workflows/check-website.yml
+  pull_request:
+    paths:
+      - websites/restaurant-fiamma/**
+      - .github/workflows/restaurant.yml
+      - .github/workflows/check-website.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  website:
+    uses: ./.github/workflows/check-website.yml
+    with:
+      folder: restaurant-fiamma
