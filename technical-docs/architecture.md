@@ -27,7 +27,7 @@ flowchart LR
 
 Files in `src/server` import `server-only`, so the build fails if browser code ever tries to load them.
 
-## One core, four websites
+## One core, five websites
 
 The core doesn't know what a hotel or a lamp is. `src/server/app.ts` tells it:
 

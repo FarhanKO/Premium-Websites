@@ -20,6 +20,6 @@ Payments and sign-in use no extra packages: the gateways are called over HTTPS o
 - **Hotel:** Three.js with drei, and a film exported as image frames so that scrolling moves the camera
 - **Restaurant:** a custom shader for the cloth, and class-variance-authority for button styles
 - **Lamp store:** Three.js with drei, with lampshades built by spinning a 2D outline
-- **Skincare store:** nothing extra, and no 3D
+- **Skincare store and handbag store:** nothing extra, and no 3D
 
 Exact versions are in each website's `package.json` and `package-lock.json`.

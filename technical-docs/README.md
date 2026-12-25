@@ -1,6 +1,6 @@
 # Documentation
 
-These pages describe what the four websites have in common. Anything specific to one website is in that website's own README.
+These pages describe what the five websites have in common. Anything specific to one website is in that website's own README.
 
 - [Architecture](architecture.md)
 - [Stack](stack.md)

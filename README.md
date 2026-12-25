@@ -1,6 +1,6 @@
 # Premium Websites
 
-Four complete websites: a hotel, a restaurant and two online stores. Each one has its own design, and each one works from end to end. Visitors can book, order and pay in test mode, and the owner runs everything from a private admin area.
+Five complete websites: a hotel, a restaurant and three online stores. Each one has its own design, and each one works from end to end. Visitors can book, order and pay in test mode, and the owner runs everything from a private admin area.
 
 The businesses are fictional. The bookings, stock, payments flow and admin are real, working software.
 
@@ -12,6 +12,7 @@ The businesses are fictional. The bookings, stock, payments flow and admin are r
 | [![Fiamma homepage](restaurant-fiamma/docs/hero.jpg)](restaurant-fiamma) | **[Restaurant: Fiamma](restaurant-fiamma)**<br>A wood-fired Italian restaurant. Table booking, online ordering for pickup and delivery, ticketed events, gift cards and live order tracking.<br>**Live:** [fiamma-kitchen.vercel.app](https://fiamma-kitchen.vercel.app) |
 | [![Lanterne homepage](lamp-store-lanterne/docs/hero.jpg)](lamp-store-lanterne) | **[Online store: Lanterne](lamp-store-lanterne)**<br>A lighting brand. 3D lamps you can configure, shop by room, search and filters, cart, checkout, discount codes and real stock counts.<br>**Live:** [lanterne-lamps.vercel.app](https://lanterne-lamps.vercel.app) |
 | [![Fieldnotes homepage](skincare-store-fieldnotes/docs/hero.jpg)](skincare-store-fieldnotes) | **[Online store: Fieldnotes](skincare-store-fieldnotes)**<br>A botanical skincare brand. A three-step ritual builder, scents, full ingredient lists, search and filters, cart, checkout and verified reviews.<br>**Live:** [fieldnotes-skincare.vercel.app](https://fieldnotes-skincare.vercel.app) |
+| [![Mirelune homepage](handbag-store-mirelune/docs/hero.jpg)](handbag-store-mirelune) | **[Online store: Mirelune](handbag-store-mirelune)**<br>A leather handbag brand. A lookbook with complete looks, bags, clothes and jewellery by colour, size and occasion, cart, checkout and verified reviews. |
 
 ## What every website includes
 
@@ -27,6 +28,7 @@ The businesses are fictional. The bookings, stock, payments flow and admin are r
 One folder per website. Each is a complete project that can be installed, run and put online without the others.
 
 ```
+handbag-store-mirelune/
 hotel-maison-solenne/
 lamp-store-lanterne/
 restaurant-fiamma/
@@ -48,7 +50,7 @@ src/server/      database, payments, email, sign-in
 .env.example     every setting, with where to get it
 ```
 
-The four websites have the same server core: database access, records, payments, email, sign-in and rate limits. The files are copied into each project so that every website stands on its own. What differs is the business itself, in `src/server/app.ts` and `src/server/policies.ts`, together with the whole front end.
+The five websites have the same server core: database access, records, payments, email, sign-in and rate limits. The files are copied into each project so that every website stands on its own. What differs is the business itself, in `src/server/app.ts` and `src/server/policies.ts`, together with the whole front end.
 
 ## Documentation
 
