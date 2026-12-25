@@ -147,7 +147,7 @@ export function CheckoutFlow({ methods, bdtRate, countries }: { methods: Payment
         <div className="min-w-0 lg:col-span-7">
           <h1 className="font-display text-5xl tracking-[-0.03em] sm:text-6xl">Checkout</h1>
 
-          <ol className="mt-8 flex items-center gap-0.5 text-[13px] sm:gap-2 sm:text-sm" aria-label="Checkout progress">
+          <ol className="mt-8 flex flex-wrap items-center gap-0.5 text-[13px] max-[359px]:text-[11px] sm:gap-2 sm:text-sm" aria-label="Checkout progress">
             {steps.map((s, i) => (
               <li key={s} className="flex items-center sm:gap-2">
                 <button
@@ -155,7 +155,7 @@ export function CheckoutFlow({ methods, bdtRate, countries }: { methods: Payment
                   disabled={i > step}
                   onClick={() => setStep(i)}
                   aria-current={i === step ? "step" : undefined}
-                  className={cn("inline-flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2 sm:gap-2 sm:pr-3 transition-colors", i === step ? "bg-ink text-paper" : i < step ? "text-ink hover:bg-ink/5" : "text-ink-3")}
+                  className={cn("inline-flex items-center gap-1.5 max-[359px]:gap-1 rounded-full py-1 pl-1 pr-2 sm:gap-2 sm:pr-3 transition-colors", i === step ? "bg-ink text-paper" : i < step ? "text-ink hover:bg-ink/5" : "text-ink-3")}
                 >
                   <span className={cn("grid size-6 place-items-center rounded-full text-xs", i === step ? "bg-paper text-ink" : i < step ? "bg-moss text-paper" : "bg-ink/10")}>
                     {i < step ? <Check size={13} /> : i + 1}

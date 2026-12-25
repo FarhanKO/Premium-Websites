@@ -131,12 +131,14 @@ export function SearchPalette() {
               </p>
               <ul id="search-results" role="listbox">
                 {results.map((p, i) => (
-                  <li key={p.slug} id={`sr-${p.slug}`} role="option" aria-selected={i === active}>
-                    <button
-                      type="button"
+                  <li
+                      key={p.slug}
+                      id={`sr-${p.slug}`}
+                      role="option"
+                      aria-selected={i === active}
                       onMouseEnter={() => setActive(i)}
                       onClick={() => go(`/shop/${p.slug}/`)}
-                      className={cn("flex w-full items-center gap-4 rounded-2xl p-2.5 text-left transition-colors", i === active && "bg-paper-2")}
+                      className={cn("flex w-full cursor-pointer items-center gap-4 rounded-2xl p-2.5 text-left transition-colors", i === active && "bg-paper-2")}
                     >
                       <div className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-paper-2">
                         <Image src={p.images[0]} alt="" fill sizes="56px" className="object-cover" />
@@ -149,7 +151,6 @@ export function SearchPalette() {
                       </div>
                       <span className="text-sm tabular-nums">{formatPrice(p.price)}</span>
                       {i === active && <CornerDownLeft size={15} className="text-ink-3" />}
-                    </button>
                   </li>
                 ))}
               </ul>
