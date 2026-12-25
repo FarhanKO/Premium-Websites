@@ -54,15 +54,15 @@ The four websites have the same server core: database access, records, payments,
 
 | Topic | What it covers |
 | --- | --- |
-| [Architecture](technical-docs/architecture) | How a website is put together, and how a booking travels through it |
-| [Stack](technical-docs/stack) | The tools used and why |
-| [Database](technical-docs/database) | Tables, and how double bookings are prevented |
-| [Payments](technical-docs/payments) | The five payment methods and how a payment is verified |
-| [Authentication](technical-docs/authentication) | Admin sign-in, and how customers open their own orders |
-| [Security](technical-docs/security) | What is protected, how, and the known limits |
-| [Email](technical-docs/email) | Which emails are sent, and when |
-| [Testing](technical-docs/testing) | What the automated tests cover and how to run them |
-| [Deployment](technical-docs/deployment) | Putting a website online |
+| [Architecture](technical-docs/architecture.md) | How a website is put together, and how a booking travels through it |
+| [Stack](technical-docs/stack.md) | The tools used and why |
+| [Database](technical-docs/database.md) | Tables, and how double bookings are prevented |
+| [Payments](technical-docs/payments.md) | The five payment methods and how a payment is verified |
+| [Authentication](technical-docs/authentication.md) | Admin sign-in, and how customers open their own orders |
+| [Security](technical-docs/security.md) | What is protected, how, and the known limits |
+| [Email](technical-docs/email.md) | Which emails are sent, and when |
+| [Testing](technical-docs/testing.md) | What the automated tests cover and how to run them |
+| [Deployment](technical-docs/deployment.md) | Putting a website online |
 
 ## Try one
 

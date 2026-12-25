@@ -12,11 +12,11 @@
 | Spam and guessing | Rate limits on checkout, payment, lookup, cancelling, messages, reviews, sign-up and sign-in |
 | Clickjacking | The site can't be placed in a frame |
 | Leaked private links | Order and booking pages send no referrer to other sites and aren't cached |
-| Fake payments | Results are confirmed with the gateway. See [Payments](../payments) |
+| Fake payments | Results are confirmed with the gateway. See [Payments](payments.md) |
 | Spreadsheet formulas in exports | Neutralised in the newsletter export |
 | Fake reviews | Hidden until approved, and marked as verified only for real customers |
 
-Sign-in is described in [Authentication](../authentication).
+Sign-in is described in [Authentication](authentication.md).
 
 ## Secrets
 

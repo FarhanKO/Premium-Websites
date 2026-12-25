@@ -29,6 +29,6 @@ Set these on the host. `.env.example` lists them all.
 2. On the server, run `npm run admin -- you@example.com` and choose a password.
 3. Sign in at `/admin` and follow the list on the Overview page: replace the sample details, then read and save each policy.
 4. Make a test booking and check that the email arrives.
-5. Set up regular backups of the `data` folder. See [Database](../database).
+5. Set up regular backups of the `data` folder. See [Database](database.md).
 
 Run one copy of the website at a time. The database file and uploaded photos live on one disk.
