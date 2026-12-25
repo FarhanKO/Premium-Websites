@@ -77,10 +77,11 @@ export function Header() {
         ref={headerRef}
         onFocus={() => setAway(false)}
         className={cn(
-          "group/header sticky top-0 z-40 transition-[transform,background-color,color,box-shadow] duration-300",
+          "group/header sticky top-0 z-40 transition-[transform,margin,background-color,color,box-shadow] duration-300",
           away && "-translate-y-full",
           overPhoto ? "bg-transparent text-white" : "bg-paper text-ink",
-          scrolled && "shadow-[0_6px_24px_-12px_rgba(44,37,33,0.35)] hover:bg-wine hover:text-paper",
+          // The margin fills what the bar gives up. Without it the page gets shorter, scrolls itself back and flickers.
+          scrolled && "mb-4 sm:mb-8 shadow-[0_6px_24px_-12px_rgba(44,37,33,0.35)] hover:bg-wine hover:text-paper",
         )}
       >
         <div className={cn("grid grid-cols-[1fr_auto_1fr] items-center px-3 transition-[height] duration-300 sm:px-6", scrolled ? "h-20" : "h-24 sm:h-28")}>
