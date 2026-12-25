@@ -61,7 +61,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width: 12
         <ProductBadge product={product} className="pointer-events-none absolute left-2.5 top-2.5 sm:left-3.5 sm:top-3.5" />
         <WishlistButton slug={product.slug} className="absolute right-2 top-2 size-9 bg-paper/95 text-ink sm:right-3 sm:top-3" size={16} />
         {!soldOut && needsSize(product) && (
-          <Link href={href} className={quick} aria-label={`Choose a size for ${product.name}`}>
+          <Link href={href} className={quick} aria-label={`Choose size for ${product.name}`}>
             Choose size <ArrowRight size={16} strokeWidth={1.5} />
           </Link>
         )}
