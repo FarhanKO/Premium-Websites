@@ -2,7 +2,7 @@
 
 A complete online store for a fictional leather goods brand. Customers can browse complete looks, choose a colour or size, pay in test mode and follow their orders. The owner runs it all from a private admin area.
 
-**Live website:** [mirelune-bags.vercel.app](https://mirelune-bags.vercel.app) (payments are in test mode)
+**Live website:** [mirelune-store.vercel.app](https://mirelune-store.vercel.app) (payments are in test mode)
 
 ![Mirelune homepage with a woman in a cream coat carrying a burgundy handbag](docs/hero.jpg)
 
