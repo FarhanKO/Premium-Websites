@@ -59,7 +59,7 @@ It works without any setup: the database is a file in `data/`, payments use a bu
 The site needs a **Node.js server**. It can't run on GitHub Pages or other static hosting, because bookings, orders and prices live in a database.
 
 1. Copy `.env.example` to `.env.local` (or set the same names in your host's settings) and fill in `SITE_URL`.
-2. Keep the `data/` folder on a disk that survives restarts and back it up: it holds the database and uploaded photos. On a host without one, set `DATABASE_URL` to a hosted libSQL database; uploaded photos still need a lasting disk.
+2. Give it a database that lasts: either keep the `data/` folder on a disk that survives restarts and back it up, or connect a hosted libSQL (Turso) database, as on Vercel. Uploaded photos are kept in the database. See [Deployment](../technical-docs/deployment.md).
 3. Add `SMTP_URL` and `MAIL_FROM` so confirmations are really sent.
 4. Run `npm run admin -- you@example.com` on the server, sign in at `/admin` and follow the list on the Overview page: replace the sample details, then read and save each policy.
 

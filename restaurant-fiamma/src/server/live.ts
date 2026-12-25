@@ -1,5 +1,6 @@
 import "server-only";
 
+import { after } from "next/server";
 import { cache } from "react";
 
 import type { FiammaEvent, GiftExperience, Space } from "@/lib/events";
@@ -25,8 +26,18 @@ async function takenFrom(today: string) {
   return Object.fromEntries(rows.filter((r) => r.resource.split(":")[1] >= today).map((r) => [r.resource, Number(r.n)]));
 }
 
+let lastTick = 0;
+
+/** Without an always-on server, gift cards due to go out are sent as visitors arrive, at most once a minute. */
+function tickOnVercel() {
+  if (!process.env.VERCEL || Date.now() - lastTick < 60_000) return;
+  lastTick = Date.now();
+  after(async () => (await import("./tick")).tick());
+}
+
 /** Reads the current menu, hours, seats and details. Every page awaits this before it renders. */
 export const loadLive = cache(async (): Promise<LiveData> => {
+  tickOnVercel();
   const [rows, s] = await Promise.all([listCatalog(), getSettings()]);
   // Gift cards live in the catalogue too, so only the kinds named here ever reach the browser.
   const of = <T,>(kind: string) => rows.filter((r) => r.kind === kind).map((r) => r.data as T);

@@ -18,21 +18,32 @@ import type { Item, SiteRecord } from "./types";
 
 let queue: Promise<unknown> = Promise.resolve();
 
-/** Creates the card for a paid gift, and emails it once its day has come. One at a time, so no card is made or sent twice. */
+/**
+ * Creates the card for a paid gift, and emails it once its day has come. Each step is claimed
+ * in the database first, so no card is made or sent twice even when two servers try together.
+ */
 export function processGift(id: string) {
   const next = queue.then(async () => {
     const r = await getRecord(id);
     if (!r || r.kind !== "gift" || r.status !== "confirmed") return;
     const g = r.data as unknown as GiftData;
-    let code = g.giftCode;
-    if (!code) {
-      code = `GIFT-${randomCode(4)}-${randomCode(4)}`;
+    if (!g.delivery) {
+      await run("update records set data = json_set(data, '$.giftCode', ?) where id = ? and json_extract(data, '$.giftCode') is null", [`GIFT-${randomCode(4)}-${randomCode(4)}`, id]);
+    }
+    const code = ((await getRecord(id))?.data as unknown as GiftData | undefined)?.giftCode;
+    if (!code) return;
+    if (!g.delivery) {
       const card = { code, stock: r.total, value: r.total, label: g.label, to: g.to, toEmail: g.toEmail, from: g.from, bought: r.code };
-      await run("insert into catalog (kind, id, position, active, data, updated_at) values ('giftcard', ?, 0, 1, ?, ?)", [code, JSON.stringify(card), Date.now()]);
-      await run("update records set data = json_set(data, '$.giftCode', ?) where id = ?", [code, id]);
+      await run("insert into catalog (kind, id, position, active, data, updated_at) values ('giftcard', ?, 0, 1, ?, ?) on conflict (kind, id) do nothing", [code, JSON.stringify(card), Date.now()]);
     }
     const s = await getSettings();
     if (g.delivery || g.deliverOn > toISODate(wallClock(s.timezone))) return;
+    // A claim older than ten minutes was left by a server that stopped halfway, so it can be taken over.
+    const claimed = await run(
+      "update records set data = json_set(data, '$.sendingAt', ?) where id = ? and json_extract(data, '$.delivery') is null and coalesce(json_extract(data, '$.sendingAt'), 0) < ?",
+      [Date.now(), id, Date.now() - 600_000],
+    );
+    if (!claimed) return;
     const sent = await sendMail({
       to: g.toEmail,
       subject: `${g.from} sent you a ${s.name} gift card`,

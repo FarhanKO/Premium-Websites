@@ -46,4 +46,4 @@ Amounts in `records` and `payments` are whole numbers in the smallest unit (cent
 
 ## Backups
 
-Back up the whole `data/` folder. It holds the database and the uploaded photos. The database uses SQLite's write-ahead log, so stop the site before copying, or use SQLite's own backup command, to be sure the copy is complete.
+Back up the whole `data/` folder. It holds the database, which includes the uploaded photos. The database uses SQLite's write-ahead log, so stop the site before copying, or use SQLite's own backup command, to be sure the copy is complete.

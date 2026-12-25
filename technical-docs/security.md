@@ -8,7 +8,7 @@
 | SQL injection | Every value is passed as a parameter, never joined into a query |
 | Requests from other sites | JSON routes and uploads reject other origins |
 | Oversized or broken input | Size limit, type checks and length limits on every field |
-| Harmful uploads | Admins only, up to 8 MB. The file's real type is read from its contents and it gets a new name |
+| Harmful uploads | Admins only, up to 4 MB. The file's real type is read from its contents and it gets a new name |
 | Spam and guessing | Rate limits on checkout, payment, lookup, cancelling, messages, reviews, sign-up and sign-in |
 | Clickjacking | The site can't be placed in a frame |
 | Leaked private links | Order and booking pages send no referrer to other sites and aren't cached |

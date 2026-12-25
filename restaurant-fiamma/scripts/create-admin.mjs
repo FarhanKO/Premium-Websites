@@ -45,8 +45,8 @@ if (password.length < 12) {
   process.exit(1);
 }
 
-const url = process.env.DATABASE_URL || `file:${resolve("data", "app.db").replace(/\\/g, "/")}`;
-const db = createClient({ url, authToken: process.env.DATABASE_AUTH_TOKEN || undefined });
+const url = process.env.DATABASE_URL || process.env.TURSO_DATABASE_URL || `file:${resolve("data", "app.db").replace(/\\/g, "/")}`;
+const db = createClient({ url, authToken: process.env.DATABASE_AUTH_TOKEN || process.env.TURSO_AUTH_TOKEN || undefined });
 const table = await db.execute("select 1 from sqlite_master where name = 'admins'");
 if (!table.rows.length) {
   console.error("\nStart the site once first (npm run dev) so the database is created.");

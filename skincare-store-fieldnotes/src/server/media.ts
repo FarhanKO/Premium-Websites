@@ -1,13 +1,15 @@
 import "server-only";
 
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 
+import { one, run } from "./db";
 import { newId } from "./ids";
 import { UserError } from "./types";
 
+/** Photos are kept in the database, so they survive on hosts without a disk. Older ones may still be files here. */
 const DIR = resolve(/* turbopackIgnore: true */ process.cwd(), "data", "uploads");
-export const MAX_UPLOAD = 8 * 1024 * 1024;
+export const MAX_UPLOAD = 4 * 1024 * 1024;
 
 const TYPES: Record<string, string> = { jpg: "image/jpeg", png: "image/png", webp: "image/webp", avif: "image/avif" };
 
@@ -21,19 +23,19 @@ function kindOf(b: Buffer) {
 }
 
 export async function saveUpload(file: File) {
-  if (file.size > MAX_UPLOAD) throw new UserError("Photos can be up to 8 MB.");
+  if (file.size > MAX_UPLOAD) throw new UserError("Photos can be up to 4 MB.");
   const bytes = Buffer.from(await file.arrayBuffer());
   const ext = kindOf(bytes);
   if (!ext) throw new UserError("Upload a JPG, PNG, WebP or AVIF photo.");
-  await mkdir(DIR, { recursive: true });
   const name = `${newId()}.${ext}`;
-  await writeFile(join(DIR, name), bytes);
+  await run("insert into uploads (name, bytes, created_at) values (?, ?, ?)", [name, bytes, Date.now()]);
   return `/media/${name}`;
 }
 
 export async function readUpload(name: string) {
   const ext = name.match(/^[0-9a-f-]{36}\.(jpg|png|webp|avif)$/)?.[1];
   if (!ext) return null;
-  const bytes = await readFile(join(DIR, name)).catch(() => null);
+  const row = await one<{ bytes: ArrayBuffer }>("select bytes from uploads where name = ?", [name]);
+  const bytes = row ? Buffer.from(row.bytes) : await readFile(join(DIR, name)).catch(() => null);
   return bytes ? { bytes, type: TYPES[ext] } : null;
 }

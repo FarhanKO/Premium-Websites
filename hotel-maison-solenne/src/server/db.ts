@@ -6,7 +6,8 @@ import { createClient, type Client, type InValue, type Transaction } from "@libs
 
 /**
  * SQLite through libSQL. By default the data lives in ./data/app.db; set
- * DATABASE_URL (and DATABASE_AUTH_TOKEN) to use a hosted libSQL database.
+ * DATABASE_URL (and DATABASE_AUTH_TOKEN) to use a hosted libSQL database. The
+ * TURSO_ names are the ones Vercel fills in when a Turso database is connected.
  */
 const SCHEMA = [
   `create table if not exists settings (key text primary key, value text not null)`,
@@ -51,6 +52,7 @@ const SCHEMA = [
     id text primary key, email text not null unique, password text not null, created_at integer not null)`,
   `create table if not exists sessions (
     token_hash text primary key, admin_id text not null references admins(id) on delete cascade, expires_at integer not null)`,
+  `create table if not exists uploads (name text primary key, bytes blob not null, created_at integer not null)`,
   `create table if not exists attempts (bucket text not null, at integer not null)`,
   `create index if not exists attempts_bucket on attempts (bucket, at)`,
 ];
@@ -59,9 +61,9 @@ type Store = { client: Client; ready: Promise<void> };
 const globalStore = globalThis as unknown as { __appDb?: Store };
 
 function open(): Store {
-  const url = process.env.DATABASE_URL || `file:${resolve(process.cwd(), "data", "app.db").replace(/\\/g, "/")}`;
+  const url = process.env.DATABASE_URL || process.env.TURSO_DATABASE_URL || `file:${resolve(process.cwd(), "data", "app.db").replace(/\\/g, "/")}`;
   if (url.startsWith("file:")) mkdirSync(dirname(url.slice(5)), { recursive: true });
-  const client = createClient({ url, authToken: process.env.DATABASE_AUTH_TOKEN || undefined, timeout: 8000 });
+  const client = createClient({ url, authToken: process.env.DATABASE_AUTH_TOKEN || process.env.TURSO_AUTH_TOKEN || undefined, timeout: 8000 });
   const ready = (async () => {
     if (url.startsWith("file:")) await client.execute("pragma journal_mode = wal");
     await client.batch(SCHEMA, "write");
