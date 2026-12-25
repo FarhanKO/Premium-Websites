@@ -1,0 +1,25 @@
+name: Skincare store
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - websites/skincare-store-fieldnotes/**
+      - .github/workflows/skincare-store.yml
+      - .github/workflows/check-website.yml
+  pull_request:
+    paths:
+      - websites/skincare-store-fieldnotes/**
+      - .github/workflows/skincare-store.yml
+      - .github/workflows/check-website.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  website:
+    uses: ./.github/workflows/check-website.yml
+    with:
+      folder: skincare-store-fieldnotes
+      test: test:e2e
