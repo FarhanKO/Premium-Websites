@@ -223,3 +223,24 @@ test("text is never smaller than 11 pixels", async ({ page }) => {
     expect(small, path).toEqual([]);
   }
 });
+
+test("the header stays steady on a page that barely scrolls", async ({ page }) => {
+  await page.goto("checkout/");
+  await expect(page.getByRole("heading", { name: "Nothing to check out" })).toBeVisible();
+  const full = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (const extra of [42, 50, 58]) {
+    await page.setViewportSize({ width: 1440, height: full - extra });
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForTimeout(500);
+    const changes = await page.evaluate(async () => {
+      let n = 0;
+      const watch = new MutationObserver(() => n++);
+      watch.observe(document.querySelector("header")!, { attributes: true, attributeFilter: ["class"] });
+      scrollTo({ top: 9999, behavior: "instant" });
+      await new Promise((r) => setTimeout(r, 1_200));
+      watch.disconnect();
+      return n;
+    });
+    expect(changes, `header changes with ${extra}px to scroll`).toBeLessThanOrEqual(1);
+  }
+});

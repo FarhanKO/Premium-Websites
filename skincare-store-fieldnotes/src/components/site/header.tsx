@@ -61,7 +61,8 @@ export function Header() {
         )}
       </p>
 
-      <header className={cn("sticky top-0 z-40 border-b bg-paper/95 backdrop-blur-lg transition-[border-color] duration-300", scrolled ? "border-ink/12" : "border-transparent")}>
+      {/* The margin fills what the bar gives up. Without it the page gets shorter, scrolls itself back and flickers. */}
+      <header className={cn("sticky top-0 z-40 border-b bg-paper/95 backdrop-blur-lg transition-[border-color,margin] duration-300", scrolled ? "mb-2 border-ink/12 lg:mb-5" : "border-transparent")}>
         <div className={cn("mx-auto grid max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-4 transition-[height] duration-300 sm:px-10 lg:px-[5vw]", scrolled ? "h-16" : "h-[72px] lg:h-[84px]")}>
           <button type="button" className="-ml-2 grid size-11 place-items-center lg:hidden" aria-label="Open menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}>
             <Menu size={21} strokeWidth={1.5} />
