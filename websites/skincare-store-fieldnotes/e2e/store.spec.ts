@@ -1,0 +1,225 @@
+import AxeBuilder from "@axe-core/playwright";
+
+import { expect, test } from "./fixtures";
+
+test.describe("home page", () => {
+  test("shows the headline, filters the daily edit and leads to the shop", async ({ page }) => {
+    await page.goto("./");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Skin care, rooted in ritual\./);
+    const edit = page.locator("#shop");
+    await expect(edit.locator("article")).toHaveCount(6);
+    const sets = edit.getByRole("button", { name: "Ritual sets" });
+    // The button does nothing until the page's scripts are running.
+    await expect(async () => {
+      await sets.click();
+      await expect(sets).toHaveAttribute("aria-pressed", "true", { timeout: 1500 });
+    }).toPass();
+    await expect(edit.locator("article")).toHaveCount(3);
+    await edit.getByRole("link", { name: "Explore all essentials" }).click();
+    await expect(page).toHaveURL(/\/shop\/$/);
+  });
+
+  test("the closed bag leaves nothing on the page", async ({ page }) => {
+    await page.goto("./");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+});
+
+test("the ritual builder adds one product per step to the bag", async ({ page }) => {
+  await page.goto("rituals/");
+  const pick = page.getByRole("button", { name: "Pick Dew Day Cleanser for cleanse" });
+  await expect(async () => {
+    if (await pick.isVisible()) await pick.click();
+    await expect(page.getByText("1 of 3 steps")).toBeVisible({ timeout: 1500 });
+  }).toPass();
+  await page.getByRole("button", { name: "Pick Cloud Soft Cream for nourish" }).click();
+  // The same jar can't be picked again for the next step.
+  await expect(page.getByRole("button", { name: "Cloud Soft Cream is already in your ritual" })).toBeDisabled();
+  await page.getByRole("button", { name: "Pick Quiet Hands Balm for protect" }).click();
+  await expect(page.getByText("3 of 3 steps")).toBeVisible();
+  await expect(page.getByText("Ships free")).toBeVisible();
+  await page.getByRole("button", { name: /^Add ritual to bag/ }).click();
+  const drawer = page.getByRole("dialog", { name: "Shopping bag" });
+  await expect(drawer.getByRole("button", { name: /^Remove / })).toHaveCount(3);
+});
+
+test.describe("shop", () => {
+  test("ships the full product grid in the static HTML", async ({ request }) => {
+    const html = await (await request.get("shop/")).text();
+    expect(html.match(/<article/g)?.length).toBeGreaterThanOrEqual(12);
+  });
+
+  test("price slider and sort menu filter the grid and update the URL", async ({ page }) => {
+    await page.goto("shop/");
+    await page.getByRole("slider", { name: "Maximum price" }).focus();
+    for (let i = 0; i < 20; i++) await page.keyboard.press("ArrowLeft");
+    await expect(page).toHaveURL(/price=10-50/);
+    // Removed cards animate out before leaving the DOM, so wait for the grid to settle.
+    const prices = async () =>
+      (await page.locator("main article .tabular-nums > span:first-child").allTextContents()).map((p) => Number(p.replace(/[^\d]/g, "")));
+    await expect.poll(async () => Math.max(...(await prices()))).toBeLessThanOrEqual(50);
+    expect((await prices()).length).toBeGreaterThan(0);
+
+    await page.getByRole("button", { name: /Sort by/ }).click();
+    await page.getByRole("option", { name: /Price: high to low/ }).click();
+    await expect(page).toHaveURL(/sort=price-desc/);
+    await expect.poll(async () => {
+      const list = await prices();
+      return list.every((p, i) => i === 0 || list[i - 1] >= p);
+    }).toBe(true);
+  });
+});
+
+test.describe("cart and checkout", () => {
+  test("bag drawer traps focus and returns it to the bag button", async ({ page }) => {
+    await page.goto("shop/");
+    const bag = page.getByRole("button", { name: /^Bag \d+ item/ });
+    const drawer = page.getByRole("dialog", { name: "Shopping bag" });
+    // The button does nothing until the page's scripts are running.
+    await expect(async () => {
+      if (!(await drawer.isVisible())) await bag.press("Enter");
+      await expect(drawer).toBeVisible({ timeout: 1500 });
+    }).toPass();
+    for (let i = 0; i < 6; i++) {
+      await page.keyboard.press("Tab");
+      expect(await drawer.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+    }
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
+    await expect(bag).toBeFocused();
+  });
+
+  test("a full order goes through checkout and appears in order history", async ({ page }) => {
+    await page.goto("shop/dew-day-cleanser/");
+    await page.getByRole("button", { name: /^Add to bag/ }).click();
+    await expect(page.getByRole("dialog", { name: "Shopping bag" })).toBeVisible();
+
+    await page.goto("cart/");
+    await page.getByLabel("Discount code").fill("garden10");
+    await page.getByRole("button", { name: "Apply" }).click();
+    await expect(page.getByText("applied")).toBeVisible();
+
+    await page.goto("checkout/");
+    await page.getByRole("button", { name: /Continue to delivery/ }).click();
+    await expect(page.locator('[id$="-error"]')).toHaveCount(6);
+
+    for (const [name, value] of [
+      ["email", "ada@example.com"],
+      ["firstName", "Ada"],
+      ["lastName", "Lovelace"],
+      ["address1", "12 Garden Street"],
+      ["city", "Portland"],
+      ["postal", "97201"],
+    ]) {
+      await page.locator(`[name="${name}"]`).fill(value);
+    }
+    await page.getByRole("button", { name: /Continue to delivery/ }).click();
+    await page.locator('input[value="express"]').check();
+    await page.getByRole("button", { name: /Continue to payment/ }).click();
+
+    await page.getByRole("radio", { name: /PayPal/ }).check();
+    await page.getByRole("button", { name: /^Pay \$43\.22/ }).click();
+
+    // A declined payment keeps the order and can be tried again.
+    await page.getByRole("button", { name: "Decline payment" }).click();
+    await expect(page.getByRole("heading", { name: "The payment didn't go through." })).toBeVisible();
+    await page.getByRole("radio", { name: /^Card/ }).check();
+    await page.getByRole("button", { name: "Pay now" }).click();
+    await page.getByRole("button", { name: "Approve payment" }).click();
+    await expect(page).toHaveURL(/checkout\/success\/\?order=FN-[A-Z0-9]{6}/);
+    await expect(page.getByRole("heading", { name: "Thank you, Ada." })).toBeVisible();
+    await expect(page.getByRole("button", { name: /^Bag 0 item/ })).toBeVisible();
+
+    await page.goto("account/");
+    await expect(page.getByText(/Order FN-[A-Z0-9]{6}/)).toBeVisible();
+    await page.getByRole("button", { name: "Cancel this order" }).click();
+    await page.getByRole("button", { name: "Cancel order", exact: true }).click();
+    await expect(page.getByText(/, cancelled/)).toBeVisible();
+  });
+
+  test("malformed saved data is cleaned instead of crashing the site", async ({ page }) => {
+    await page.goto("shop/");
+    await page.evaluate(() => {
+      localStorage.setItem(
+        "fieldnotes-cart",
+        JSON.stringify({ state: { lines: [null, { slug: "dew-day-cleanser", scentId: "none", qty: "9999" }, { slug: "nope", qty: -3 }], promo: 42 }, version: 0 }),
+      );
+      localStorage.setItem("fieldnotes-wishlist", "{not json");
+      localStorage.setItem("fieldnotes-orders", JSON.stringify({ state: { orders: [{ id: 1 }, "x"] }, version: 0 }));
+    });
+    await page.goto("cart/");
+    await expect(page.getByRole("heading", { name: /Your bag/ })).toBeVisible();
+    await expect(page.getByText("Dew Day Cleanser").first()).toBeVisible();
+    await expect(page.locator("body")).not.toContainText("NaN");
+    await page.goto("account/");
+    await expect(page.getByText("No orders yet")).toBeVisible();
+  });
+});
+
+test.describe("contact", () => {
+  test("validates, asks for an order number when relevant, and confirms", async ({ page }) => {
+    await page.goto("contact/");
+    await page.getByRole("button", { name: /Send message/ }).click();
+    await expect(page.locator("form p.text-danger")).toHaveCount(3);
+    await page.getByRole("radio", { name: "An order" }).click();
+    await page.locator('[name="name"]').fill("Ada Lovelace");
+    await page.locator('[name="email"]').fill("ada@example.com");
+    await page.locator('[name="order"]').fill("fn-12");
+    await page.locator('[name="message"]').fill("My jar arrived with a cracked lid, can you help?");
+    await page.getByRole("button", { name: /Send message/ }).click();
+    await expect(page.getByText("Order numbers look like FN-7KQ2MX")).toBeVisible();
+    await page.locator('[name="order"]').fill("FN-7KQ2MX");
+    await page.getByRole("button", { name: /Send message/ }).click();
+    await expect(page.getByText("Message received.")).toBeVisible();
+  });
+});
+
+test.describe("accessibility", () => {
+  for (const path of ["./", "shop/", "shop/linen-soap-bar/", "shop/after-rain-body-oil/", "rituals/", "wishlist/", "cart/", "does-not-exist/", "about/", "contact/", "checkout/", "privacy/", "account/", "admin/login/"]) {
+    test(`no serious or critical issues on /${path.replace("./", "")}`, async ({ page }) => {
+      await page.goto(path);
+      // Scroll through first: text that hasn't appeared yet can't be measured.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {
+          scrollTo({ top: y, behavior: "instant" });
+          await new Promise((r) => setTimeout(r, 80));
+        }
+      });
+      // Let entrance animations finish so contrast is measured on final colours.
+      await page.waitForTimeout(2_500);
+      const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+      const serious = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+      expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(" | ")}`)).toEqual([]);
+    });
+  }
+});
+
+test("search opens from the keyboard and leads to a product", async ({ page }) => {
+  await page.goto("shop/");
+  const search = page.getByRole("combobox", { name: "Search" });
+  await expect(async () => {
+    if (!(await search.isVisible())) await page.keyboard.press("Control+k");
+    await expect(search).toBeVisible({ timeout: 1500 });
+  }).toPass();
+  await search.fill("oat");
+  await expect(page.getByRole("option", { name: /Cloud Soft Cream/ })).toBeVisible();
+  // Let the opening animation finish so contrast is measured on final colours.
+  await page.waitForTimeout(700);
+  const { violations } = await new AxeBuilder({ page }).include('[role="dialog"]').withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  expect(violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => v.id)).toEqual([]);
+  await page.getByRole("option", { name: /Cloud Soft Cream/ }).click();
+  await expect(page).toHaveURL(/shop\/cloud-soft-cream/);
+});
+
+test("text is never smaller than 11 pixels", async ({ page }) => {
+  for (const path of ["./", "shop/", "rituals/", "about/", "contact/"]) {
+    await page.goto(path);
+    const small = await page.evaluate(() =>
+      [...document.querySelectorAll("body *")]
+        .filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent!.trim()) && !el.closest("[aria-hidden], script, style") && parseFloat(getComputedStyle(el).fontSize) < 11)
+        .map((el) => el.textContent!.trim().slice(0, 40)),
+    );
+    expect(small, path).toEqual([]);
+  }
+});

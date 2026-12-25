@@ -1,0 +1,69 @@
+import { expect, test } from "./fixtures";
+
+test("no horizontal scrolling on key pages", async ({ page }) => {
+  for (const path of ["./", "shop/", "shop/meadow-face-oil/", "rituals/", "about/", "contact/", "cart/", "checkout/", "account/", "terms/"]) {
+    await page.goto(path);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, `overflow on /${path}`).toBe(0);
+  }
+});
+
+test("every checkout step fits a narrow phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.addInitScript(() => localStorage.setItem("fieldnotes-cart", JSON.stringify({ state: { lines: [{ slug: "dew-day-cleanser", scentId: "none", qty: 1 }], promo: null }, version: 0 })));
+  const fits = async (step: string) => {
+    // The step slides in from the side, so wait for it to settle.
+    await page.waitForTimeout(700);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), step).toBe(320);
+  };
+  await page.goto("checkout/");
+  await expect(page.getByText("Shipping address")).toBeVisible();
+  await fits("information");
+  for (const [name, value] of [["email", "a.rather.long.address@example-company.com"], ["firstName", "Ada"], ["lastName", "Lovelace"], ["address1", "12 Garden Street, Building 4"], ["city", "Hudson"], ["postal", "12534"]])
+    await page.locator(`[name="${name}"]`).fill(value);
+  await page.getByRole("button", { name: /Continue to delivery/ }).click();
+  await expect(page.getByText("Delivery method")).toBeVisible();
+  await fits("delivery");
+  await page.getByRole("button", { name: /Continue to payment/ }).click();
+  await expect(page.getByRole("button", { name: /^Pay / })).toBeVisible();
+  await fits("payment");
+});
+
+test("menu keeps focus inside and lists the main pages", async ({ page }) => {
+  await page.goto("shop/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu.getByRole("link", { name: "Our rituals" })).toBeVisible();
+  for (let i = 0; i < 14; i++) {
+    await page.keyboard.press("Tab");
+    expect(await menu.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  }
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+});
+
+test("filter sheet opens, traps focus and closes with Escape", async ({ page }) => {
+  await page.goto("shop/");
+  const open = page.getByRole("button", { name: /Filters/ });
+  await open.click();
+  const sheet = page.getByRole("dialog", { name: "Filters" });
+  await expect(sheet.getByRole("slider", { name: "Minimum price" })).toBeVisible();
+  await page.keyboard.press("Tab");
+  expect(await sheet.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+  await expect(open).toBeFocused();
+});
+
+test("quick add works by tap, and the bag stays inside the screen", async ({ page }) => {
+  await page.goto("shop/");
+  const drawer = page.getByRole("dialog", { name: "Shopping bag" });
+  // The button does nothing until the page's scripts are running.
+  await expect(async () => {
+    if (!(await drawer.isVisible())) await page.getByRole("button", { name: /^Quick add Dew Day Cleanser/ }).click();
+    await expect(drawer).toBeVisible({ timeout: 1500 });
+  }).toPass();
+  await expect(drawer.getByText("Dew Day Cleanser")).toBeVisible();
+  await expect.poll(async () => Math.round((await drawer.boundingBox())!.x)).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+});
