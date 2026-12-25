@@ -31,7 +31,7 @@ hotel-maison-solenne/
 lamp-store-lanterne/
 restaurant-fiamma/
 skincare-store-fieldnotes/
-docs/                        what the websites have in common
+technical-docs/              what the websites have in common
 ```
 
 Inside each website:
@@ -54,15 +54,15 @@ The four websites have the same server core: database access, records, payments,
 
 | Topic | What it covers |
 | --- | --- |
-| [Architecture](docs/architecture) | How a website is put together, and how a booking travels through it |
-| [Stack](docs/stack) | The tools used and why |
-| [Database](docs/database) | Tables, and how double bookings are prevented |
-| [Payments](docs/payments) | The five payment methods and how a payment is verified |
-| [Authentication](docs/authentication) | Admin sign-in, and how customers open their own orders |
-| [Security](docs/security) | What is protected, how, and the known limits |
-| [Email](docs/email) | Which emails are sent, and when |
-| [Testing](docs/testing) | What the automated tests cover and how to run them |
-| [Deployment](docs/deployment) | Putting a website online |
+| [Architecture](technical-docs/architecture) | How a website is put together, and how a booking travels through it |
+| [Stack](technical-docs/stack) | The tools used and why |
+| [Database](technical-docs/database) | Tables, and how double bookings are prevented |
+| [Payments](technical-docs/payments) | The five payment methods and how a payment is verified |
+| [Authentication](technical-docs/authentication) | Admin sign-in, and how customers open their own orders |
+| [Security](technical-docs/security) | What is protected, how, and the known limits |
+| [Email](technical-docs/email) | Which emails are sent, and when |
+| [Testing](technical-docs/testing) | What the automated tests cover and how to run them |
+| [Deployment](technical-docs/deployment) | Putting a website online |
 
 ## Try one
 
