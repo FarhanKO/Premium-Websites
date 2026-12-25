@@ -6,7 +6,7 @@ Each website is deployed separately, from its own folder.
 
 | Setting on the host | Value |
 | --- | --- |
-| Root folder | `websites/<name>` |
+| Root folder | `<name>` |
 | Build | `npm ci && npm run build` |
 | Start | `npm run start` |
 | Permanent disk | The website's `data` folder |

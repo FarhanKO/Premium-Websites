@@ -45,7 +45,7 @@ A complete website for a fictional wood-fired Italian restaurant and wine bar. G
 ## Run it locally
 
 ```bash
-cd websites/restaurant-fiamma
+cd restaurant-fiamma
 npm install
 npm run dev                          # http://localhost:3000
 npm run admin -- you@example.com     # creates your sign-in for /admin, asks for a password

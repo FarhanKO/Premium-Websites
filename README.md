@@ -8,10 +8,10 @@ The businesses are fictional. The bookings, stock, payments flow and admin are r
 
 | | |
 | --- | --- |
-| [![Maison Solenne homepage](websites/hotel-maison-solenne/docs/hero.jpg)](websites/hotel-maison-solenne) | **[Hotel: Maison Solenne](websites/hotel-maison-solenne)**<br>A five-star palace hotel on the French Riviera. Room booking with live availability and three rates, table and spa reservations, and a scroll-driven arrival on film. |
-| [![Fiamma homepage](websites/restaurant-fiamma/docs/hero.jpg)](websites/restaurant-fiamma) | **[Restaurant: Fiamma](websites/restaurant-fiamma)**<br>A wood-fired Italian restaurant. Table booking, online ordering for pickup and delivery, ticketed events, gift cards and live order tracking. |
-| [![Lanterne homepage](websites/lamp-store-lanterne/docs/hero.jpg)](websites/lamp-store-lanterne) | **[Online store: Lanterne](websites/lamp-store-lanterne)**<br>A lighting brand. 3D lamps you can configure, shop by room, search and filters, cart, checkout, discount codes and real stock counts. |
-| [![Fieldnotes homepage](websites/skincare-store-fieldnotes/docs/hero.jpg)](websites/skincare-store-fieldnotes) | **[Online store: Fieldnotes](websites/skincare-store-fieldnotes)**<br>A botanical skincare brand. A three-step ritual builder, scents, full ingredient lists, search and filters, cart, checkout and verified reviews. |
+| [![Maison Solenne homepage](hotel-maison-solenne/docs/hero.jpg)](hotel-maison-solenne) | **[Hotel: Maison Solenne](hotel-maison-solenne)**<br>A five-star palace hotel on the French Riviera. Room booking with live availability and three rates, table and spa reservations, and a scroll-driven arrival on film. |
+| [![Fiamma homepage](restaurant-fiamma/docs/hero.jpg)](restaurant-fiamma) | **[Restaurant: Fiamma](restaurant-fiamma)**<br>A wood-fired Italian restaurant. Table booking, online ordering for pickup and delivery, ticketed events, gift cards and live order tracking. |
+| [![Lanterne homepage](lamp-store-lanterne/docs/hero.jpg)](lamp-store-lanterne) | **[Online store: Lanterne](lamp-store-lanterne)**<br>A lighting brand. 3D lamps you can configure, shop by room, search and filters, cart, checkout, discount codes and real stock counts. |
+| [![Fieldnotes homepage](skincare-store-fieldnotes/docs/hero.jpg)](skincare-store-fieldnotes) | **[Online store: Fieldnotes](skincare-store-fieldnotes)**<br>A botanical skincare brand. A three-step ritual builder, scents, full ingredient lists, search and filters, cart, checkout and verified reviews. |
 
 ## What every website includes
 
@@ -21,6 +21,34 @@ The businesses are fictional. The bookings, stock, payments flow and admin are r
 - **Email confirmations** to the customer and the business
 - **Privacy, terms and refund pages** the owner can edit
 - **Phone, keyboard and screen-reader support,** checked by automated tests
+
+## How the folders are organised
+
+One folder per website. Each is a complete project that can be installed, run and put online without the others.
+
+```
+hotel-maison-solenne/
+lamp-store-lanterne/
+restaurant-fiamma/
+skincare-store-fieldnotes/
+docs/                        what the websites have in common
+```
+
+Inside each website:
+
+```
+docs/            homepage picture
+e2e/             browser tests
+public/          images, film and fonts, where a website has its own
+scripts/         admin account and test server
+src/app/         pages and API routes
+src/components/  interface
+src/lib/         data types, browser state, helpers
+src/server/      database, payments, email, sign-in
+.env.example     every setting, with where to get it
+```
+
+The four websites have the same server core: database access, records, payments, email, sign-in and rate limits. The files are copied into each project so that every website stands on its own. What differs is the business itself, in `src/server/app.ts` and `src/server/policies.ts`, together with the whole front end.
 
 ## Documentation
 
@@ -41,7 +69,7 @@ The businesses are fictional. The bookings, stock, payments flow and admin are r
 You need [Node.js](https://nodejs.org) 20.12 or newer.
 
 ```bash
-cd websites/restaurant-fiamma
+cd restaurant-fiamma      # or any other website's folder
 npm install
 npm run dev
 ```

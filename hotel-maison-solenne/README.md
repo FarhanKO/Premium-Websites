@@ -51,7 +51,7 @@ A complete website for a fictional Belle Époque palace hotel on the French Rivi
 ## Run it locally
 
 ```bash
-cd websites/hotel-maison-solenne
+cd hotel-maison-solenne
 npm install
 npm run dev                          # http://localhost:3000
 npm run admin -- you@example.com     # creates your sign-in for /admin, asks for a password

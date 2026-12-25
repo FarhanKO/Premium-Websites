@@ -4,12 +4,12 @@ on:
   push:
     branches: [main]
     paths:
-      - websites/lamp-store-lanterne/**
+      - lamp-store-lanterne/**
       - .github/workflows/lamp-store.yml
       - .github/workflows/check-website.yml
   pull_request:
     paths:
-      - websites/lamp-store-lanterne/**
+      - lamp-store-lanterne/**
       - .github/workflows/lamp-store.yml
       - .github/workflows/check-website.yml
   workflow_dispatch:

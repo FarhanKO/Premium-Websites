@@ -39,7 +39,7 @@ The question accordion, animated digits and switch come from [Unlumen UI](https:
 You need Node.js 20.12 or newer.
 
 ```bash
-cd websites/skincare-store-fieldnotes
+cd skincare-store-fieldnotes
 npm install
 npm run dev                          # http://localhost:3000
 npm run admin -- you@example.com     # creates your sign-in for /admin, asks for a password

@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: websites/${{ inputs.folder }}
+        working-directory: ${{ inputs.folder }}
     steps:
       # Actions pinned to exact commits (tag in the comment) for supply-chain safety.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: websites/${{ inputs.folder }}/package-lock.json
+          cache-dependency-path: ${{ inputs.folder }}/package-lock.json
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
@@ -39,4 +39,4 @@ jobs:
         if: failure()
         with:
           name: test-results-${{ inputs.folder }}
-          path: websites/${{ inputs.folder }}/test-results
+          path: ${{ inputs.folder }}/test-results

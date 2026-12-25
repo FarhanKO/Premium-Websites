@@ -44,7 +44,7 @@ A complete online store for a fictional lighting brand. It has a 3D product conf
 ## Run it locally
 
 ```bash
-cd websites/lamp-store-lanterne
+cd lamp-store-lanterne
 npm install
 npm run dev                          # http://localhost:3000
 npm run admin -- you@example.com     # creates your sign-in for /admin, asks for a password
