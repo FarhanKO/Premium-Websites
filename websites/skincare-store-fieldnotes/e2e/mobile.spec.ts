@@ -3,8 +3,12 @@ import { expect, test } from "./fixtures";
 test("no horizontal scrolling on key pages", async ({ page }) => {
   for (const path of ["./", "shop/", "shop/meadow-face-oil/", "rituals/", "about/", "contact/", "cart/", "checkout/", "account/", "terms/"]) {
     await page.goto(path);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow, `overflow on /${path}`).toBe(0);
+    // Compare with the screen itself: innerWidth grows along with a page that is too wide.
+    for (const width of [390, 320]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.waitForTimeout(300);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `/${path} at ${width} pixels`).toBeLessThanOrEqual(width);
+    }
   }
 });
 
@@ -12,10 +16,12 @@ test("every checkout step fits a narrow phone", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.addInitScript(() => localStorage.setItem("fieldnotes-cart", JSON.stringify({ state: { lines: [{ slug: "dew-day-cleanser", scentId: "none", qty: 1 }], promo: null }, version: 0 })));
   const fits = async (step: string) => {
-    // The step slides in from the side, so wait for it to settle.
-    await page.waitForTimeout(700);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth), step).toBe(320);
+    // Steps slide in from the side, so give each one time to settle.
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth), { message: step }).toBe(320);
   };
+  await page.goto("cart/");
+  await expect(page.getByRole("heading", { name: /Your bag/ })).toBeVisible();
+  await fits("bag");
   await page.goto("checkout/");
   await expect(page.getByText("Shipping address")).toBeVisible();
   await fits("information");
@@ -65,5 +71,5 @@ test("quick add works by tap, and the bag stays inside the screen", async ({ pag
   }).toPass();
   await expect(drawer.getByText("Dew Day Cleanser")).toBeVisible();
   await expect.poll(async () => Math.round((await drawer.boundingBox())!.x)).toBe(0);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(page.viewportSize()!.width);
 });

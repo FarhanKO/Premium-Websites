@@ -95,6 +95,12 @@
 
 /* Base styles live in a layer so Tailwind utilities (e.g. outline-none) can override them. */
 @layer base {
+/* Columns may get narrower than their longest word, so nothing pushes a page wider than a phone. */
+.grid > *,
+fieldset {
+  min-width: 0;
+}
+
 :root {
   --background: var(--color-paper);
   --foreground: var(--color-ink);

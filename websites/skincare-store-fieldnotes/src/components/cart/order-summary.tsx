@@ -43,7 +43,7 @@ export function PromoField() {
     >
       <label htmlFor="promo" className="sr-only">Discount code</label>
       <div className="flex gap-2">
-        <div className="flex h-11 flex-1 items-center gap-2 rounded-xl border border-ink/15 bg-surface px-3.5 focus-within:border-ink">
+        <div className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-xl border border-ink/15 bg-surface px-3.5 focus-within:border-ink">
           <Tag size={15} className="text-ink-3" />
           <input id="promo" value={code} onChange={(e) => { setCode(e.target.value); setError(null); }} placeholder="Discount code" className="min-w-0 flex-1 bg-transparent text-sm uppercase outline-none placeholder:normal-case placeholder:text-ink-3" aria-invalid={!!error} aria-describedby={error ? "promo-error" : undefined} />
         </div>
