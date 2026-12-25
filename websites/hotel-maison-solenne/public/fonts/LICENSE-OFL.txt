@@ -1,0 +1,2 @@
+Bodoni Moda by Indestructible Type*, Owen Earl. SIL Open Font License 1.1 — https://openfontlicense.org
+Static 96pt optical-size instances, used for type set inside the WebGL scenes.
